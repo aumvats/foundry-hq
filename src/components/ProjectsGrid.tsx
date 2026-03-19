@@ -29,7 +29,7 @@ export default function ProjectsGrid() {
   return (
     <div>
       {/* Filter tabs */}
-      <div className="flex items-center gap-1 mb-8">
+      <div className="flex flex-wrap items-center gap-1 mb-6 sm:mb-8">
         {tabs.map((tab) => (
           <button
             key={tab.key}

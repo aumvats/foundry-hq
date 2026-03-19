@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Fragment } from "react";
 
 const specAgents = [
   {
@@ -103,7 +104,7 @@ export default function About() {
     <div className="min-h-screen bg-warm-50">
       {/* Nav */}
       <nav className="border-b border-warm-200 bg-warm-50 sticky top-0 z-10 backdrop-blur-sm">
-        <div className="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2 group">
             <div className="w-7 h-7 rounded-lg bg-warm-900 flex items-center justify-center transition-transform group-hover:scale-95">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -120,16 +121,16 @@ export default function About() {
         </div>
       </nav>
 
-      <main className="max-w-5xl mx-auto px-6 py-16">
+      <main className="max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-16">
 
         {/* Hero */}
-        <div className="mb-20 animate-fade-up animation-delay-0">
+        <div className="mb-12 sm:mb-20 animate-fade-up animation-delay-0">
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-forge-500/10 border border-forge-500/20 text-forge-600 text-xs font-semibold mb-6">
             <span className="w-1.5 h-1.5 rounded-full bg-forge-500" />
             How it works
           </div>
-          <h1 className="font-display text-4xl sm:text-5xl font-extrabold text-warm-900 leading-tight tracking-tight mb-6">
-            An autonomous factory<br />for micro-SaaS products
+          <h1 className="font-display text-3xl sm:text-5xl font-extrabold text-warm-900 leading-tight tracking-tight mb-6">
+            An autonomous factory for micro-SaaS products
           </h1>
           <p className="text-warm-600 text-lg leading-relaxed max-w-2xl">
             Foundry is a fully automated pipeline that takes a product idea from concept to live deployment — no manual coding required.
@@ -139,7 +140,7 @@ export default function About() {
         </div>
 
         {/* Stats */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-20 animate-fade-up animation-delay-100">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mb-12 sm:mb-20 animate-fade-up animation-delay-100">
           {stats.map((stat) => (
             <div key={stat.label} className="bg-white border border-warm-200 rounded-2xl p-5 text-center">
               <div className="font-display text-3xl font-extrabold text-warm-900 mb-1">{stat.value}</div>
@@ -149,7 +150,7 @@ export default function About() {
         </div>
 
         {/* Section 1: Spec Pipeline */}
-        <section className="mb-20 animate-fade-up animation-delay-150">
+        <section className="mb-12 sm:mb-20 animate-fade-up animation-delay-150">
           <div className="mb-8">
             <span className="text-xs font-bold text-warm-400 uppercase tracking-widest">Phase 1</span>
             <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-warm-900 mt-2">
@@ -161,10 +162,10 @@ export default function About() {
           </div>
 
           {/* Flow diagram */}
-          <div className="flex flex-col sm:flex-row items-stretch gap-3 mb-8">
+          <div className="flex flex-col sm:flex-row sm:items-stretch gap-2 sm:gap-0 mb-8">
             {specAgents.map((agent, i) => (
-              <div key={agent.name} className="flex flex-row sm:flex-col items-center gap-3 flex-1">
-                <div className={`flex-1 w-full border rounded-xl p-4 ${agent.color}`}>
+              <Fragment key={agent.name}>
+                <div className={`flex-1 border rounded-xl p-4 ${agent.color}`}>
                   <div className={`text-xs font-bold px-2 py-0.5 rounded-md inline-block mb-2 ${agent.badge}`}>
                     {agent.num}
                   </div>
@@ -172,9 +173,12 @@ export default function About() {
                   <p className="text-warm-600 text-xs leading-relaxed">{agent.role}</p>
                 </div>
                 {i < specAgents.length - 1 && (
-                  <div className="text-warm-300 text-xl font-light sm:rotate-0 flex-shrink-0">→</div>
+                  <>
+                    <div className="flex sm:hidden justify-center text-warm-300 text-base">↓</div>
+                    <div className="hidden sm:flex items-center justify-center px-1.5 text-warm-300 text-sm flex-shrink-0">→</div>
+                  </>
                 )}
-              </div>
+              </Fragment>
             ))}
           </div>
 
@@ -194,7 +198,7 @@ export default function About() {
         </section>
 
         {/* Section 2: Build Pipeline */}
-        <section className="mb-20 animate-fade-up animation-delay-200">
+        <section className="mb-12 sm:mb-20 animate-fade-up animation-delay-200">
           <div className="mb-8">
             <span className="text-xs font-bold text-warm-400 uppercase tracking-widest">Phase 2</span>
             <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-warm-900 mt-2">
@@ -238,7 +242,7 @@ export default function About() {
         </section>
 
         {/* Section 3: Operator Workflow */}
-        <section className="mb-20 animate-fade-up animation-delay-250">
+        <section className="mb-12 sm:mb-20 animate-fade-up animation-delay-250">
           <div className="mb-8">
             <span className="text-xs font-bold text-warm-400 uppercase tracking-widest">Phase 3</span>
             <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-warm-900 mt-2">
@@ -290,7 +294,7 @@ export default function About() {
         </section>
 
         {/* Section 4: Stack */}
-        <section className="mb-20 animate-fade-up animation-delay-300">
+        <section className="mb-12 sm:mb-20 animate-fade-up animation-delay-300">
           <div className="mb-8">
             <span className="text-xs font-bold text-warm-400 uppercase tracking-widest">The Stack</span>
             <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-warm-900 mt-2">
@@ -333,7 +337,7 @@ export default function About() {
 
       {/* Footer */}
       <footer className="border-t border-warm-200 bg-warm-50 mt-16">
-        <div className="max-w-5xl mx-auto px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2">
             <div className="w-6 h-6 rounded-lg bg-warm-900 flex items-center justify-center">
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
